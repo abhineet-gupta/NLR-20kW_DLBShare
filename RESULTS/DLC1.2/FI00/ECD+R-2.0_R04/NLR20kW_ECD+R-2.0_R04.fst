@@ -5,9 +5,9 @@ True          Echo            - Echo input data to <RootName>.ech (flag)
 "FATAL"       AbortLevel      - Error level when simulation should abort (string) {"WARNING", "SEVERE", "FATAL"}
         300   TMax            - Total run time (s)
       0.003   DT              - Recommended module time step (s)
-          1   InterpOrder     - Interpolation order for input/output time history (-) {1=linear, 2=quadratic} !RRD changed from 2 to 1 for convergence
-          1    NumCrctn        - Number of correction iterations (-) {0=explicit calculation, i.e., no corrections} !RRD changed from 0 to 1 for convergence
-      99999   DT_UJac         - Time between calls to get Jacobians (s)
+          2   InterpOrder     - Interpolation order for input/output time history (-) {1=linear, 2=quadratic}
+          1    NumCrctn        - Number of correction iterations (-) {0=explicit calculation, i.e., no corrections} !RRD nov11132026: change from 0 to 1 to try and see whether artifacts go away (like spurious spikes)
+      0.3      DT_UJac         - Time between calls to get Jacobians (s) !RRD: changed from 9999 to 0.3 to try and see whether artifacts go away (like spurious RPM spikes)
       1E+06   UJacSclFact     - Scaling factor used in Jacobians (-)
 ---------------------- FEATURE SWITCHES AND FLAGS ------------------------------
           1   CompElast       - Compute structural dynamics (switch) {1=ElastoDyn; 2=ElastoDyn + BeamDyn for blades}
